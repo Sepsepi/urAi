@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  claude-agent:
+    build: .
+    # Or use pre-built image:
+    # image: YOUR_USERNAME/claude-agent-ui:latest
+    ports:
+      - "5002:5000"    # Flask Web UI (host:5002 -> container:5000)
+      - "3002:3000"    # Dev server (host:3002 -> container:3000)
+      - "8002:8000"    # Alt dev server (host:8002 -> container:8000)
+      - "8082:8080"    # Alt dev server (host:8082 -> container:8080)
+      - "4202:4200"    # Angular dev server (host:4202 -> container:4200)
+      - "5175:5173"    # Vite dev server (host:5175 -> container:5173)
+    volumes:
+      - claude-auth:/home/claude/.claude
+      # Optional: Mount your project here
+      # - ./workspace:/workspace
+    container_name: claude-agent
+    restart: unless-stopped
+
+volumes:
+  claude-auth:
